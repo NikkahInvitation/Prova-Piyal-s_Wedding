@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding invitation</title>
+<meta name="claude:search" content="A scrolling animated wedding invitation in maroon and blush with line-drawn flowers. Scroll to read short poems, watch an envelope open to reveal the couple's names, see the event details and a countdown timer.">
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Amiri&family=Great+Vibes&family=Caveat+Brush&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>if("IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#fdd8ce;--paper:#fdf3f0;--wine:#87404a;--deep:#6d2f39}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#35151c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#35151c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'EB Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+main{max-width:440px;margin:auto;padding:16px}
+section{min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px 20px;margin-bottom:16px;position:relative;overflow:hidden;background:var(--paper);color:var(--wine)}
+section.wine{background:var(--wine);color:#fdf3f0;background-image:radial-gradient(#fff9 2px,transparent 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='340' fill='%23743540' stroke='%23632a35' stroke-width='2' stroke-linecap='round'%3E%3Cpath fill='none' d='M70 340C75 250 60 160 100 60M70 300C110 230 160 200 190 150M230 340C220 290 235 250 215 215'/%3E%3Cpath d='M74 260C20 240 8 180 14 140C55 165 80 210 74 260ZM70 200C120 180 135 130 130 90C90 110 70 150 70 200ZM78 140C40 115 35 70 45 35C75 62 88 100 78 140ZM112 232C160 250 210 240 245 205C195 190 140 200 112 232ZM225 290C190 270 180 235 185 210C215 228 230 255 225 290Z'/%3E%3Cpath d='M100 62C70 55 70 20 80 5L93 25L105 0L115 25L130 8C135 35 125 60 100 62ZM190 152C170 135 172 105 182 90L194 110L207 86L215 110L232 100C232 130 215 150 190 152Z'/%3E%3C/svg%3E");background-size:113px 127px,260px 340px}
+h2{font-size:1.6rem;letter-spacing:.2em;font-weight:600}
+p{font-size:1.15rem;line-height:1.6}
+.poem{font-style:italic;font-size:1.3rem;line-height:2}
+.flower{width:150px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.flower path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.5s}
+.seen .flower path{stroke-dashoffset:0}
+.sketch{position:absolute;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.6;pointer-events:none}
+section.botanic{padding-top:125px;padding-bottom:125px}
+main section{background-color:#fbe9e6;--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 500' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M10 500C30 380 10 260 50 120M10 500C50 400 80 330 100 260M18 420L90 325M22 340L12 235M24 260L78 170M30 480L128 422M18 420C70 400 100 350 112 300C65 310 30 360 18 420ZM22 340C-10 300-5 240 12 210C40 250 42 300 22 340ZM24 260C70 240 90 190 92 150C50 170 28 210 24 260ZM30 480C90 480 130 450 150 410C100 405 55 435 30 480ZM50 120C20 115 18 70 30 45L43 70L54 35L65 70L80 50C88 85 76 115 50 120ZM100 260C80 250 78 220 86 200L96 218L106 192L112 218L124 206C128 235 118 256 100 260Z'/%3E%3C/svg%3E")}
+main section.wine{background-color:#87404a;background-image:radial-gradient(#fff9 2px,transparent 3px);background-size:113px 127px;--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 500' fill='%23743540' stroke='%23682d37' stroke-width='3' stroke-linecap='round'%3E%3Cpath fill='none' d='M10 500C30 380 10 260 50 120M10 500C50 400 80 330 100 260'/%3E%3Cpath d='M18 420C70 400 100 350 112 300C65 310 30 360 18 420ZM22 340C-10 300-5 240 12 210C40 250 42 300 22 340ZM24 260C70 240 90 190 92 150C50 170 28 210 24 260ZM30 480C90 480 130 450 150 410C100 405 55 435 30 480ZM50 120C20 115 18 70 30 45L43 70L54 35L65 70L80 50C88 85 76 115 50 120ZM100 260C80 250 78 220 86 200L96 218L106 192L112 218L124 206C128 235 118 256 100 260Z'/%3E%3C/svg%3E")}
+main section::before,main section::after{content:"";position:absolute;width:48%;aspect-ratio:160/500;background:var(--art) no-repeat center/contain;pointer-events:none}
+main section::before{left:-4px;bottom:-10px}
+main section::after{right:-4px;top:-10px;transform:rotate(180deg)}
+main section>*{position:relative;z-index:1}
+main section{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 500' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 500C35 420 20 300 48 90M20 500C55 420 100 330 104 235M22 430C40 370 90 320 130 300C115 345 80 405 22 430ZQ70 375 122 308M28 340C0 290-4 225 6 180C30 220 44 285 28 340ZQ18 260 8 192M36 270C40 215 70 165 112 140C104 190 78 248 36 270ZQ66 200 105 150M30 480C65 435 110 420 155 430C125 465 80 490 30 480ZQ90 450 146 432M48 90C30 86 24 60 30 32C38 40 42 46 44 52C46 35 52 22 60 14C68 28 70 42 66 54C70 48 76 44 82 40C84 66 70 88 48 90C40 70 40 55 44 52M48 90C60 76 66 64 66 54M104 235C90 232 86 212 90 192L101 206C103 192 108 182 114 178C120 188 122 200 119 208L132 198C132 220 120 236 104 235Z'/%3E%3C/svg%3E")}
+main section.wine{--art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 500' fill='%23813c47' stroke='%23662a35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='none' d='M12 500C35 420 20 300 48 90M20 500C55 420 100 330 104 235'/%3E%3Cpath d='M22 430C40 370 90 320 130 300C115 345 80 405 22 430ZQ70 375 122 308M28 340C0 290-4 225 6 180C30 220 44 285 28 340ZQ18 260 8 192M36 270C40 215 70 165 112 140C104 190 78 248 36 270ZQ66 200 105 150M30 480C65 435 110 420 155 430C125 465 80 490 30 480ZQ90 450 146 432M48 90C30 86 24 60 30 32C38 40 42 46 44 52C46 35 52 22 60 14C68 28 70 42 66 54C70 48 76 44 82 40C84 66 70 88 48 90C40 70 40 55 44 52M48 90C60 76 66 64 66 54M104 235C90 232 86 212 90 192L101 206C103 192 108 182 114 178C120 188 122 200 119 208L132 198C132 220 120 236 104 235Z'/%3E%3C/svg%3E")}
+.dot{width:26px;height:26px;border-radius:50%;border:1px solid #87404a55;animation:pop 2.4s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}.dot:nth-child(4){animation-delay:.6s}.dot:nth-child(5){animation-delay:.8s}
+.sketch{animation:sway 5s ease-in-out infinite alternate}
+.sketch:nth-of-type(even){animation-duration:7s;animation-delay:-3s}
+section>.flower{animation:bob 4s ease-in-out infinite}
+h2{animation:glow 3s ease-in-out infinite}
+.timer div{animation:bob 3s ease-in-out infinite}
+.timer div:nth-child(even){animation-delay:-1.5s}
+.petal{position:fixed;top:-20px;width:11px;height:16px;border-radius:80% 0;pointer-events:none;z-index:9;opacity:.8;animation:fall linear infinite}
+@keyframes sway{from{rotate:-7deg;translate:0 0}to{rotate:7deg;translate:0 7px}}
+@keyframes bob{50%{translate:0 -9px}}
+@keyframes pop{50%{translate:0 -6px;scale:1.15}}
+@keyframes glow{50%{text-shadow:0 0 14px #fbe5ad}}
+@keyframes fall{to{translate:70px 110vh;rotate:540deg}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
+.r{transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,.9,.3,1.2)}
+.js .r:not(.in){opacity:0;transform:translateY(24px) scale(.85)}
+.r.in{opacity:1;transform:none;filter:none}
+main section:first-child{padding-left:36px;padding-right:36px;text-shadow:0 1px 6px #5a222c}
+main section:first-child::before,main section:first-child::after{width:32%;opacity:.55}
+main section:first-child>.flower{width:190px;color:#fff6e6;stroke-width:2.4;filter:drop-shadow(0 0 4px #ffe9c099)}
+.details .r{width:100%}
+.js .details .r:nth-child(even):not(.in){transform:translateX(-140px)}
+.js .details .r:nth-child(odd):not(.in){transform:translateX(140px)}
+.stage{position:relative;width:min(100%,310px);height:400px}
+.stage>div{position:absolute;left:0;right:0;top:200px;height:200px}
+.back{background:var(--deep)}
+.flap{background:#a35a64;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;z-index:4;transition:transform .7s,z-index 0s .35s}
+.stage>.letter{left:14px;right:14px;top:210px;height:185px;z-index:2;background:#fff;color:var(--wine);box-shadow:0 0 12px #0003;display:flex;flex-direction:column;justify-content:center;font:3.1rem/1.05 'Great Vibes',cursive;transition:transform 1.2s .8s cubic-bezier(.3,1.4,.5,1)}
+.front{background:#96505a;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
+.seen .flap{transform:scaleY(-1);z-index:1}
+.stage svg{width:100%;height:100%;fill:none;stroke:#e6c27a;stroke-width:2;vector-effect:non-scaling-stroke}
+.stage svg *{vector-effect:non-scaling-stroke}
+.stage>.back{box-shadow:0 18px 30px #0004;outline:2px solid #e6c27a}
+.stage>.flap{background:linear-gradient(160deg,#b76e78,#7a3641)}
+.stage.seen>.flap{background:repeating-linear-gradient(45deg,#6d2f39 0 10px,#7d3a45 10px 12px)}
+.stage>.front{background:linear-gradient(20deg,#7a3641,#a65f69 60%,#8b434e)}
+.stage>.letter{border:5px double #c9a052}
+.seal{position:absolute;left:calc(50% - 34px);top:286px;width:68px;height:68px;border-radius:50%;z-index:5;display:grid;place-items:center;font-size:2rem;color:#6d2f39;background:radial-gradient(circle at 35% 30%,#fbe5ad,#c9a052 65%,#9c7530);box-shadow:0 0 0 5px #c9a05299,0 6px 12px #0006;transition:opacity .4s,transform .4s}
+.seen .seal{opacity:0;transform:scale(1.8) rotate(90deg)}
+.stage>.seal{left:calc(50% - 48px);top:262px;width:96px;height:96px;filter:drop-shadow(0 6px 5px #0008)}
+.spark{position:absolute;color:#c9a052;font-size:1.4rem;animation:twinkle 2s ease-in-out infinite;z-index:6}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){.spark{animation:none}}
+.seen .letter{transform:translateY(-185px)}
+.date{font-size:1.5rem;font-weight:600;letter-spacing:.12em;border-block:1px solid;padding:10px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.timer div{border:1px solid #fdf3f088;border-radius:40px 40px 8px 8px;padding:18px 0 8px;background:var(--deep)}
+.timer b{display:block;font-size:1.9rem;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stage{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flower path{stroke-dasharray:none;stroke-dashoffset:0}
+.seal [filter]{filter:none}
+.seal svg>path{stroke:#f3d58a;stroke-width:1.5}
+html:not(.js) .letter{transform:translateY(-185px)}
+html:not(.js) .flap{transform:scaleY(-1);z-index:1}
+html:not(.js) .seal,html:not(.js) .hint,html:not(.js) .timer{display:none}
+@media (max-width:480px){main{padding:10px}section{min-height:520px;margin-bottom:10px}}
+</style>
+</head>
+<body>
+<main>
+<section class="wine">
+  <p lang="ar" dir="rtl" aria-label="بسم الله الرحمن الرحيم" style="width:100%;text-align:center;white-space:nowrap;font:clamp(1.3rem,6.5vw,2.3rem)/1.9 'Amiri',serif;color:#fdf3f0">﷽</p>
+  <svg class="flower" viewBox="0 0 120 180" aria-hidden="true"></svg>
+  <h2>SAVE THE DATE</h2>
+  <div>
+    <p lang="ar" dir="rtl" style="width:100%;text-align:center;font:1.9rem/2.6 'Gulzar','Amiri',serif;color:#fdf3f0">وَخَلَقْنَاكُمْ أَزْوَاجًا</p>
+    <p>“And We created you in pairs.”<br>Qur’an 78:8</p>
+  </div>
+  <p class="poem r">Two little roads, one quiet bend,<br>a hello that never learned to end.</p>
+  <p>Scroll down ↓</p>
+</section>
+<section class="botanic">
+  <svg class="sketch" data-art="branch" viewBox="0 0 100 100" style="width:120px;left:-6px;top:-4px" aria-hidden="true"></svg>
+  <svg class="sketch" data-art="fern" viewBox="0 0 100 100" style="width:62px;right:14px;top:28px;transform:rotate(35deg)" aria-hidden="true"></svg>
+  <svg class="sketch" data-art="blossom" viewBox="0 0 100 100" style="width:108px;right:-4px;bottom:2px" aria-hidden="true"></svg>
+  <p>Together with their families</p>
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="Open the envelope" style="cursor:pointer">
+    <span class="hint" style="position:absolute;left:0;right:0;top:150px;font-style:italic">Tap the seal to open</span>
+    <div class="back"></div><div class="flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 60L100 0M8 0L50 50L92 0"/></svg></div>
+    <div class="letter"><span id="bride">Prova</span><span>&amp;</span><span id="groom">Piyal</span></div>
+    <div class="front"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 55L100 0M0 100L38 43M100 100L62 43M4 96H96"/></svg></div>
+    <span class="seal" aria-hidden="true" style="background:none;box-shadow:none;border-radius:0"><svg viewBox="0 0 100 100" style="width:100%;height:100%;fill:none;stroke:none"><defs><radialGradient id="wax" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f6d784"/><stop offset=".55" stop-color="#c49535"/><stop offset="1" stop-color="#7d5613"/></radialGradient><linearGradient id="press" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f661b"/><stop offset="1" stop-color="#e6be62"/></linearGradient><filter id="bevel" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".8" specularExponent="18" lighting-color="#fff3cc" result="s"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="l"/><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k2="1" k3=".8"/></filter></defs><path filter="url(#bevel)" fill="url(#wax)" d="M50 4C60 3 64 10 73 11C84 12 86 22 90 29C97 36 92 44 96 53C99 63 90 68 89 76C88 87 76 85 69 91C61 99 53 92 44 96C34 99 29 89 20 87C9 85 13 73 8 66C1 58 8 52 5 43C3 33 12 29 13 21C16 11 27 15 33 8C39 3 43 5 50 4Z"/><circle cx="50" cy="50" r="32" fill="url(#press)" filter="url(#bevel)"/><circle cx="50" cy="50" r="28" style="stroke:#f3d58a;stroke-width:1" opacity=".7"/><g style="font:25px 'Great Vibes',cursive" text-anchor="middle"><text x="50.8" y="59" fill="#ffe9ac">P&amp;P</text><text x="50" y="58" fill="#5a3b08">P&amp;P</text></g></svg></span>
+    <span class="spark" style="left:2%;top:120px">✦</span><span class="spark" style="right:0;top:60px;animation-delay:.7s">✦</span><span class="spark" style="right:8%;top:165px;animation-delay:1.3s">✦</span>
+  </div>
+  <p>invite you to their wedding celebration</p>
+</section>
+<section class="botanic details">
+  <svg class="sketch" data-art="tulips" viewBox="0 0 100 100" style="width:112px;right:2px;top:2px;transform:rotate(18deg)" aria-hidden="true"></svg>
+  <svg class="sketch" data-art="branch" viewBox="0 0 100 100" style="width:105px;left:-4px;bottom:0;transform:scaleY(-1)" aria-hidden="true"></svg>
+  <svg class="sketch" data-art="fern" viewBox="0 0 100 100" style="width:50px;right:34px;bottom:22px;transform:rotate(-50deg)" aria-hidden="true"></svg>
+  <p class="poem r">I found in you a gentle place,<br>a morning light, a familiar face.<br>So here we stand, my hand in yours,<br>with open hearts and open doors.</p>
+  <p class="date r" id="date" style="white-space:pre-line">22 JANUARY 2027
+FRIDAY</p>
+  <p id="time" class="r">at 7:00 PM</p>
+  <p class="r"><b style="font-size:1.35rem">Xinxian Restaurant</b><br><span id="venue">Mirpur 10, Dhaka 1216</span></p>
+  <div class="r">
+    <p style="font-weight:600;letter-spacing:.15em">DRESS CODE</p>
+    <p>Light colours: white, off-white, baby pink and lavender</p>
+    <p aria-hidden="true" style="display:flex;justify-content:center;gap:10px;margin-top:8px"><span class="dot" style="background:#ffffff"></span><span class="dot" style="background:#f4eddc"></span><span class="dot" style="background:#f8c8d4"></span><span class="dot" style="background:#d9c8f0"></span></p>
+  </div>
+</section>
+<section class="wine">
+  <svg class="flower" viewBox="0 0 120 180" aria-hidden="true"></svg>
+  <h2 id="head">COUNTING DOWN</h2>
+  <div class="timer r">
+    <div><b id="dd">0</b>days</div><div><b id="hh">0</b>hours</div><div><b id="mm">0</b>mins</div><div><b id="ss">0</b>secs</div>
+  </div>
+  <p class="poem r">Come share our joy, come bless our start,<br>you’ve always had a place at heart.</p>
+</section>
+</main>
+<script>
+// Change the details here. "when" drives the countdown (+06:00 is Bangladesh time).
+const d={bride:"Prova",groom:"Piyal",date:"22 JANUARY 2027\nFRIDAY",time:"at 7:00 PM",venue:"Mirpur 10, Dhaka 1216",when:"2027-01-22T19:00:00+06:00"};
+const $=i=>document.getElementById(i);
+for(const k of ["bride","groom","date","time","venue"])$(k).textContent=d[k];
+const tulip=(x,y,a)=>`<path pathLength="1" transform="translate(${x} ${y}) rotate(${a})" d="M0 0C-16 -4 -18 -24 -12 -34L-5 -24L0 -38L5 -24L12 -34C18 -24 16 -4 0 0"/>`;
+const art='<path pathLength="1" d="M60 175Q55 110 40 70M60 175Q65 120 85 95M60 175Q62 90 66 40"/><path pathLength="1" d="M58 140Q20 120 18 80Q50 100 58 140M62 130Q105 125 108 100Q75 100 62 130M59 100Q35 70 45 30Q65 60 59 100"/>'+tulip(40,70,-20)+tulip(85,95,30)+tulip(66,40,5);
+document.querySelectorAll(".flower").forEach(s=>s.innerHTML=art);
+const leaf=(x,y,a,k=1)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${k})" d="M0 0C6 -9 18 -9 26 0C18 8 7 8 0 0ZM2 0H19"/>`;
+const sk={
+branch:'<path d="M4 6C32 16 52 40 90 58"/>'+leaf(20,13,-25)+leaf(28,18,75,.8)+leaf(46,30,-10,.9)+leaf(56,38,95)+leaf(72,49,5,.7)+leaf(90,58,25,.4),
+fern:'<path d="M50 96Q44 50 62 8"/>'+[0,1,2,3].map(i=>leaf(50+i,80-i*18,-145,.7-i*.08)+leaf(49+i,73-i*18,-35,.65-i*.08)).join(""),
+blossom:'<path d="M16 96Q30 68 56 50"/>'+[0,72,144,216,288].map(a=>`<path transform="translate(62 42) rotate(${a})" d="M0 -6C-20 -14 -14 -36 0 -30C14 -36 20 -14 0 -6"/>`).join("")+'<circle cx="62" cy="42" r="5"/>'+leaf(28,77,-5,.9)+leaf(36,69,-125,.7),
+tulips:'<path d="M46 96Q44 64 32 40M46 96Q56 70 68 56"/><path d="M32 40C18 36 18 18 22 8L29 18L34 5L39 19L46 11C48 26 44 38 32 40"/><path d="M68 56C62 46 66 36 74 32C80 40 78 52 68 56Z"/>'+leaf(45,82,-155)+leaf(49,78,-20,1.2)
+};
+document.querySelectorAll(".sketch").forEach(s=>s.innerHTML=sk[s.dataset.art]);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("seen")),{threshold:.35});
+document.querySelectorAll("section").forEach((s,i)=>i!=1&&io.observe(s));
+const st=$("stage"),open=()=>{st.classList.add("seen");st.querySelector(".hint").style.visibility="hidden"};
+st.onclick=open;
+st.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+function tick(){
+  const t=Math.max(0,Math.floor((new Date(d.when)-Date.now())/1000));
+  [["dd",t/86400],["hh",t/3600%24],["mm",t/60%60],["ss",t%60]].forEach(([i,v])=>$(i).textContent=Math.floor(v));
+  if(!t)$("head").textContent="THE DAY IS HERE";
+}
+for(let i=0;i<16;i++){const p=document.createElement("i");p.className="petal";p.style.cssText=`left:${Math.random()*100}vw;background:${["#e8a0a8","#c9a052","#b76e78","#fff1ec"][i%4]};animation-duration:${8+Math.random()*7}s;animation-delay:-${Math.random()*12}s`;document.body.append(p)}
+const pop=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{rootMargin:"0px 0px -12% 0px",threshold:.4});
+document.querySelectorAll(".r").forEach(e=>pop.observe(e));
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
